@@ -1,19 +1,19 @@
 import { Link } from "react-router-dom";
 import Dashboard from "./Dashboard";
-// AÑADIDO: hooks de React para guardar si el carrusel está en pausa y para acceder a él
+
 import { useEffect, useRef, useState } from "react";
-// AÑADIDO: el JavaScript de Bootstrap, necesario para que el carrusel funcione
+
 import { Carousel } from "bootstrap";
 
 function Principal() {
 
-    // AÑADIDO: referencia al carrusel para controlarlo con el JavaScript de Bootstrap
+    
     const carruselRef = useRef(null);
 
-    // AÑADIDO: guarda si el carrusel está en pausa (false = reproduciendo)
+    
     const [pausado, setPausado] = useState(false);
 
-    // AÑADIDO: al cargar la página, inicia el carrusel con cambio automático cada 4 segundos
+    
     useEffect(() => {
         Carousel.getOrCreateInstance(carruselRef.current, {
             interval: 4000,
@@ -21,7 +21,7 @@ function Principal() {
         });
     }, []);
 
-    // AÑADIDO: botón PAUSAR / REANUDAR, usa los métodos pause() y cycle() de Bootstrap
+    
     function alternarPausa() {
         const carrusel = Carousel.getOrCreateInstance(carruselRef.current);
 
@@ -72,8 +72,7 @@ function Principal() {
 
                 {/* AÑADIDO: contenedor del carrusel.
                     - "carousel slide" activa el carrusel con animación de deslizamiento.
-                    - "position-relative" permite colocar la barra de pausa encima de las imágenes.
-                    - ref={carruselRef} conecta este div con el código de arriba. */}
+                     */}
                 <div
                     id="carruselPrincipal"
                     className="carousel slide position-relative"
@@ -127,8 +126,7 @@ function Principal() {
 
                     {/* AÑADIDO: barra azul inferior con el botón de pausa y los puntos.
                         - "position-absolute bottom-0 start-50 translate-middle-x" la pega abajo y la centra.
-                        - "bg-primary text-white" le da el fondo azul y el texto blanco.
-                        - "rounded-top" redondea solo las esquinas de arriba, como en la imagen. */}
+                         */}
                     <div className="position-absolute bottom-0 start-50 translate-middle-x bg-primary text-white d-flex align-items-center gap-3 px-4 py-2 rounded-top">
 
                         {/* AÑADIDO: botón PAUSAR / REANUDAR. Cambia el texto y el icono según el estado */}
@@ -141,9 +139,7 @@ function Principal() {
                             <i className={pausado ? "bi bi-play-fill ms-1" : "bi bi-pause-fill ms-1"}></i>
                         </button>
 
-                        {/* AÑADIDO: puntos indicadores (uno por imagen).
-                            "position-static m-0" los saca de su posición por defecto para
-                            que queden dentro de la barra azul, al lado del botón. */}
+                        {/* AÑADIDO: puntos indicadores (uno por imagen). */}
                         <div className="carousel-indicators position-static m-0">
                             <button
                                 type="button"

@@ -1,8 +1,11 @@
+
 import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 function Login() {
 
     const navigate = useNavigate();
+    const [alcaldia, setAlcaldia] = useState("");
 
     return (
         <>
@@ -13,7 +16,7 @@ function Login() {
                         Tu espacio de trabajo
                     </h1>
 
-                    <h2>Inicia sesión en tu cuenta de AlcaldiaOrganiza</h2>
+                    <h2>Inicia sesión en tu cuenta  AlcaldiaOrganiza</h2>
                 </div>
 
                 <div>
@@ -41,13 +44,19 @@ function Login() {
 
                     <button
                         type="button"
-                        onClick={() => navigate("/dashboard")}
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalAlcaldia"
                         className="btn btn-primary d-block mx-auto text-white w-75"
                     >
                         continuar
                     </button>
 
+                    <button className="w-75 mx-auto my-3 text-center border-0 rounded-0">
+                        olvidaste tu contraseña?
+                    </button>
+
                     <br />
+
                 </div>
 
                 <div className="w-50 mx-auto">
@@ -84,36 +93,6 @@ function Login() {
 
                     <div className="row g-3">
 
-                        <div className="col-4">
-                            <button type="button" className="btn bg-white w-100 d-flex flex-column align-items-center gap-2 py-1 border rounded-3 shadow-sm text-dark">
-                                <div className="lh-1 fs-6">
-                                    <div>
-                                        <i className="bi bi-square-fill text-danger"></i>
-                                        <i className="bi bi-square-fill text-success"></i>
-                                    </div>
-                                    <div>
-                                        <i className="bi bi-square-fill text-primary"></i>
-                                        <i className="bi bi-square-fill text-warning"></i>
-                                    </div>
-                                </div>
-                                <span>Microsoft</span>
-                            </button>
-                        </div>
-
-                        <div className="col-4">
-                            <button type="button" className="btn bg-white w-100 d-flex flex-column align-items-center gap-2 py-1 border rounded-3 shadow-sm text-dark">
-                                <i className="bi bi-person-fill-lock fs-3"></i>
-                                <span>Passkey</span>
-                            </button>
-                        </div>
-
-                        <div className="col-4">
-                            <button type="button" className="btn bg-white w-100 d-flex flex-column align-items-center gap-2 py-1 border rounded-3 shadow-sm text-dark">
-                                <i className="bi bi-building fs-3"></i>
-                                <span>SSO</span>
-                            </button>
-                        </div>
-
                     </div>
                 </div>
 
@@ -130,6 +109,78 @@ function Login() {
                     Al continuar, confirmas que entiendes y aceptas los Términos y condiciones y la Política de privacidad.
                 </p>
 
+            </div>
+
+            <div className="modal fade" id="modalAlcaldia" tabIndex="-1" aria-hidden="true">
+                <div className="modal-dialog modal-dialog-centered">
+                    <div className="modal-content">
+
+                        <div className="modal-header">
+                            <h5 className="modal-title">Selecciona una alcaldía</h5>
+                            <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+
+                        <div className="modal-body">
+
+                            <div className="form-check mb-3">
+                                <input
+                                    className="form-check-input"
+                                    type="checkbox"
+                                    checked={alcaldia === "alcaldia1"}
+                                    onChange={() => setAlcaldia(alcaldia === "alcaldia1" ? "" : "alcaldia1")}
+                                    id="alcaldia1"
+                                />
+                                <label className="form-check-label" htmlFor="alcaldia1">
+                                    Alcaldía 1
+                                </label>
+                            </div>
+
+                            <div className="form-check mb-3">
+                                <input
+                                    className="form-check-input"
+                                    type="checkbox"
+                                    checked={alcaldia === "alcaldia2"}
+                                    onChange={() => setAlcaldia(alcaldia === "alcaldia2" ? "" : "alcaldia2")}
+                                    id="alcaldia2"
+                                />
+                                <label className="form-check-label" htmlFor="alcaldia2">
+                                    Alcaldía 2
+                                </label>
+                            </div>
+
+                            <div className="form-check mb-3">
+                                <input
+                                    className="form-check-input"
+                                    type="checkbox"
+                                    checked={alcaldia === "alcaldia3"}
+                                    onChange={() => setAlcaldia(alcaldia === "alcaldia3" ? "" : "alcaldia3")}
+                                    id="alcaldia3"
+                                />
+                                <label className="form-check-label" htmlFor="alcaldia3">
+                                    Alcaldía 3
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <div className="modal-footer">
+                            <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">
+                                Cancelar
+                            </button>
+
+                            <button
+                                type="button"
+                                className="btn btn-primary"
+                                disabled={!alcaldia}
+                                data-bs-dismiss="modal"
+                                onClick={() => navigate("/dashboard")}
+                            >
+                                Continuar
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
             </div>
         </>
     );
