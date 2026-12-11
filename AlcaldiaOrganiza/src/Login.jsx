@@ -6,6 +6,34 @@ function Login() {
 
     const navigate = useNavigate();
     const [alcaldia, setAlcaldia] = useState("");
+    const [correo, setCorreo] = useState("");
+    const [contrasena, setContrasena] = useState("");
+    const [error, setError] = useState("");
+
+    async function iniciarSesion() {
+        try {
+            const res = await fetch("http://localhost:4000/api/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ correo, contrasena })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                setError(data.error);
+                return;
+            }
+
+            sessionStorage.setItem("usuario", JSON.stringify(data.usuario));
+
+            setError("");
+            navigate("/dashboard");
+
+        } catch (err) {
+            console.log("Error:", err);
+        }
+    }
 
     return (
         <>
@@ -26,6 +54,8 @@ function Login() {
                         type="email"
                         className="form-control w-75 mx-auto my-3 rounded-0"
                         placeholder="escribe tu direccion de correo electronico "
+                        value={correo}
+                        onChange={(e) => setCorreo(e.target.value)}
                     />
 
                     <div>
@@ -35,8 +65,16 @@ function Login() {
                             type="password"
                             className="form-control w-75 mx-auto my-3 rounded-0"
                             placeholder="contraseña"
+                            value={contrasena}
+                            onChange={(e) => setContrasena(e.target.value)}
                         />
                     </div>
+
+                    {error && (
+                        <p className="text-danger text-center w-75 mx-auto">
+                            {error}
+                        </p>
+                    )}
 
                     <p className="w-75 mx-auto my-3 text-center border-0 rounded-0">
                         Consejo: Utiliza tu correo electrónico de trabajo (si lo tienes) para que a tu equipo le resulte más fácil unirse a ti en AlcaldiaOrganiza.
@@ -51,7 +89,10 @@ function Login() {
                         continuar
                     </button>
 
-                    <button className="w-75 mx-auto my-3 text-center border-0 rounded-0">
+                    <button
+                        onClick={() => navigate("/recuperar-contrasena")}
+                        className="w-75 d-block mx-auto my-3 text-center border-0 rounded-0"
+                    >
                         olvidaste tu contraseña?
                     </button>
 
@@ -105,10 +146,19 @@ function Login() {
                     </Link>
                 </p>
 
-                <p className="form-control w-100 mx-auto text-center border-0 rounded-0">
-                    Al continuar, confirmas que entiendes y aceptas los Términos y condiciones y la Política de privacidad.
-                </p>
+                <div className="d-flex align-items-center justify-content-center gap-2 my-3">
 
+                    <p className="form-control w-100 mx-auto text-center border-0 rounded-0 mb-0">
+                        Al continuar, confirmas que entiendes y aceptas los Términos y condiciones y la Política de privacidad.
+                    </p>
+
+                    <input
+                        className="form-check-input mt-0"
+                        type="checkbox"
+                        id="terminos"
+                    />
+
+                </div>
             </div>
 
             <div className="modal fade" id="modalAlcaldia" tabIndex="-1" aria-hidden="true">
@@ -173,7 +223,7 @@ function Login() {
                                 className="btn btn-primary"
                                 disabled={!alcaldia}
                                 data-bs-dismiss="modal"
-                                onClick={() => navigate("/dashboard")}
+                                onClick={iniciarSesion}
                             >
                                 Continuar
                             </button>

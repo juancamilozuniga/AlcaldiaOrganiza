@@ -1,8 +1,14 @@
+
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Dashboard() {
+    const navigate = useNavigate();
+
     const [ancho, setAncho] = useState(320);
     const [redimensionando, setRedimensionando] = useState(false);
+
+    const usuario = JSON.parse(sessionStorage.getItem("usuario") || "null");
 
     const inicioX = useRef(0);
     const anchoInicial = useRef(320);
@@ -141,10 +147,44 @@ function Dashboard() {
                     <hr />
 
                     <div className="d-flex justify-content-between align-items-center">
-                        <button className="btn btn-light fw-semibold">
-                            <i className="bi bi-house-door me-2"></i>
-                            Espacio de trabajo
-                        </button>
+                        <div className="dropdown">
+                            <button
+                                className="btn btn-light fw-semibold dropdown-toggle"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                            >
+                                <i className="bi bi-house-door me-2"></i>
+                                {usuario?.nombre || "Espacio de trabajo"}
+                            </button>
+
+                            <ul className="dropdown-menu">
+                                <li>
+                                    <button className="dropdown-item">
+                                        <i className="bi bi-gear me-2"></i>
+                                        Configuraciones
+                                    </button>
+                                </li>
+                                <li>
+                                    <button className="dropdown-item">
+                                        <i className="bi bi-person-plus me-2"></i>
+                                        Invitar miembro
+                                    </button>
+                                </li>
+                                <li><hr className="dropdown-divider" /></li>
+                                <li>
+                                    <button
+                                        className="dropdown-item text-danger"
+                                        onClick={() => {
+                                            sessionStorage.removeItem("usuario");
+                                            navigate("/");
+                                        }}
+                                    >
+                                        <i className="bi bi-box-arrow-right me-2"></i>
+                                        Cerrar sesión
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
 
                         <div className="d-flex gap-2">
                             <button className="btn btn-light">
@@ -170,10 +210,8 @@ function Dashboard() {
 
                 </aside>
 
-                {/* ✅ AÑADIDO: sección derecha, solo clases de Bootstrap */}
                 <main className="col px-5 py-5 overflow-hidden">
 
-                    {/* ✅ AÑADIDO: título y botón azul */}
                     <div className="d-flex justify-content-between align-items-center mb-4">
                         <h1 className="display-5 fw-bold m-0">
                             Biblioteca
@@ -184,7 +222,6 @@ function Dashboard() {
                         </button>
                     </div>
 
-                    {/* ✅ AÑADIDO: pestañas (izquierda) e iconos de acción (derecha) */}
                     <div className="d-flex justify-content-between align-items-center">
 
                         <div className="d-flex align-items-center gap-1">

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 function Login() {
+    const [nombre, setNombre] = useState("");
     const [correo, setCorreo] = useState("");
     const [contrasena, setContrasena] = useState("");
     const [confirmar, setConfirmar] = useState("");
@@ -12,7 +13,7 @@ function Login() {
         fetch("http://localhost:4000/api/registro", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ correo, contrasena })
+            body: JSON.stringify({ nombre, correo, contrasena })
         })
             .then((res) => res.json())
             .then((data) => {
@@ -37,6 +38,17 @@ function Login() {
     
     <h2>crea tu cuenta en alcaldia Organiza</h2>
     
+</div>
+
+<div>
+    <p className="text-center my-3 rounded-0">nombre</p>
+    <input
+        type="text"
+        className="form-control w-75 mx-auto my-3 rounded-0"
+        placeholder="escribe tu nombre"
+        value={nombre}
+        onChange={(e) => setNombre(e.target.value)}
+    />
 </div>
 
             <div>
